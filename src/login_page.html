@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <link rel="stylesheet" href="styles.css" />
+
+    <title>Login Page - HealthMate</title>
+  </head>
+
+  <body>
+    <header>
+      <!-- Logo and title -->
+      <div class="logo-container">
+        <img src="assets/logo.png" alt="HealthMate Logo" class="logo">
+        <h1>HealthMate</h1>
+      </div>
+    </header>
+    <section>
+      <h2>Login</h2>
+
+      <!-- Login form used for both clinicians and admins -->
+      <form id="loginForm" action="login.php" method="post">
+        <label>Email</label>
+        <input
+          type="text"
+          id="email"
+          name="username"
+          placeholder="clinician@example.com"
+          required
+        />
+
+        <span id="emailError" class="error"></span>
+        <script>
+          function validateEmail(input) {
+            const email = input.value.trim();
+            const errorField = document.getElementById("emailError");
+
+            const emailPattern = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,4}$/;
+
+            if (!emailPattern.test(email) && email !== "") {
+              errorField.textContent = "Invalid email address";
+              return false;
+            } else {
+              errorField.textContent = "";
+              return true;
+            }
+          }
+
+          document.addEventListener("DOMContentLoaded", () => {
+              const form = document.getElementById("loginForm")
+              const email = document.getElementById("email")
+
+              email.addEventListener("change", () => validateEmail(email));
+
+              // stop if errors
+              form.addEventListener("submit", (e) => {
+                  if (!validateEmail(email)) {
+                  e.preventDefault();
+                  alert("Please fix the errors in the form before submitting.");
+                  }
+              });
+              // Reset errormsg
+              form.addEventListener("reset", () => {
+                  document.querySelectorAll(".error").forEach(el => el.textContent = "");
+              });
+          });
+        </script>
+        <label>Password</label>
+        <input
+          type="password"
+          name="password"
+          placeholder="Enter password"
+          required
+        />
+
+        <div class="button-row">
+          <button type="submit">Login</button>
+        </div>
+      </form>
+    </section>
+  </body>
+</html>

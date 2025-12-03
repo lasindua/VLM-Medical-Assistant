@@ -1,0 +1,24 @@
+# This file tells Git which files and folders to intentionally ignore.
+
+# 1. Sensitive Configuration
+# This is the most important rule. It prevents your local database
+# credentials from ever being committed to GitHub.
+/src/core/config.php
+
+# 2. Dependency Folders
+# These are folders created by package managers like Composer or NPM.
+# They can be very large and should be installed by each developer, not stored in Git.
+/vendor/
+/node_modules/
+
+# 3. Operating System Files
+# These are junk files created automatically by macOS, Windows, etc.
+.DS_Store
+Thumbs.db
+
+# 4. Log Files
+# Any application log files should not be committed.
+*.log
+
+.vscode/
+/src/uploads/*
